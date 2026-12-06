@@ -15,6 +15,12 @@
   - **Immutable Invoice Snapshots:** order_items.title and unit_price are locked via DB trigger at checkout so later catalog price edits never rewrite historical customer invoices.
   - **Workload-Fit Persistence:** PostgreSQL owns orders/money, MongoDB owns sparse product attributes, and Elasticsearch powers faceted admin search.
 
+
+### My Role & Product Management Contributions (@YSawant772005)
+- **Role:** Technical Product Architect (Workload Trade-Offs -> Checkout Reliability -> Data Integrity)
+- **Revenue-Protecting Decision:** Evaluated `A-queued` vs `A-inline` vs `B polling` in [`NOTES.md`](NOTES.md) and decoupled Elasticsearch behind PostgreSQL Outbox + RabbitMQ so a search outage never fails customer checkout.
+- **Customer Invoice Integrity:** Enforced DB-triggered checkout snapshotting (`order_items.title` & `unit_price`) so later catalog updates never alter historical customer invoices.
+
 ---
 # E-Commerce Order Management â€” Java Backend
 
