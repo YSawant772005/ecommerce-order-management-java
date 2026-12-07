@@ -16,11 +16,10 @@
   - **Workload-Fit Persistence:** PostgreSQL owns orders/money, MongoDB owns sparse product attributes, and Elasticsearch powers faceted admin search.
 
 
-### My Role & Product Management Contributions (@YSawant772005)
-- **Role:** Technical Product Architect (Workload Trade-Offs -> Checkout Reliability -> Data Integrity)
-- **Revenue-Protecting Decision:** Evaluated `A-queued` vs `A-inline` vs `B polling` in [`NOTES.md`](NOTES.md) and decoupled Elasticsearch behind PostgreSQL Outbox + RabbitMQ so a search outage never fails customer checkout.
-- **Customer Invoice Integrity:** Enforced DB-triggered checkout snapshotting (`order_items.title` & `unit_price`) so later catalog updates never alter historical customer invoices.
-
+### My Role & Product Decisions (@YSawant772005)
+- **What I Owned:** System trade-offs, checkout reliability design, and data rules.
+- **Protecting Checkout:** Compared 3 ways to sync order search in [`NOTES.md`](NOTES.md) and put search updates on a background queue—so even if Elasticsearch goes down, customers can still place orders smoothly.
+- **Protecting Customer Invoices:** Locked product name and price inside each order at checkout so future store price changes never change past customer receipts.
 ---
 # E-Commerce Order Management â€” Java Backend
 
